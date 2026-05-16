@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Method: Academic Treatise & Lecture Notes</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f8fafc;
+        color: #334155;
+    }
+    h1, h2, h3, h4, h5, h6, .serif {
+        font-family: 'Merriweather', serif;
+    }
+    .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 350px;
+        max-height: 400px;
+    }
+    @media (min-width: 768px) {
+        .chart-container { height: 400px; max-width: 700px; }
+    }
+    
+    .unit-section { display: none; animation: fadeIn 0.4s ease-in-out; }
+    .unit-section.active { display: block; }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-item {
+        transition: all 0.2s;
+        border-left: 4px solid transparent;
+    }
+    .nav-item.active {
+        background-color: #eff6ff; /* blue-50 */
+        border-left-color: #1e3a8a; /* blue-900 */
+        color: #1e3a8a;
+        font-weight: 600;
+    }
+
+    .accordion-header { cursor: pointer; transition: background-color 0.2s; }
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+    }
+
+    /* CSS Diagram Styles */
+    .css-tree-node {
+        background: #1e3a8a;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        text-align: center;
+        font-weight: bold;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .css-tree-line {
+        width: 2px;
+        height: 20px;
+        background-color: #94a3b8;
+        margin: 0 auto;
+    }
+    .css-tree-branch {
+        border-top: 2px solid #94a3b8;
+        width: 80%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+    }
+    .css-tree-branch-line {
+        width: 2px;
+        height: 20px;
+        background-color: #94a3b8;
+    }
+</style>
+</head>
+<body class="flex h-screen overflow-hidden bg-slate-50">
+
+    <aside class="w-64 bg-white border-r border-slate-200 flex-shrink-0 h-full flex flex-col overflow-y-auto hidden md:flex z-10 shadow-lg">
+        <div class="p-6 border-b border-slate-100 bg-blue-900 text-white">
+            <h1 class="text-xl font-bold leading-tight">Legal Method</h1>
+            <p class="text-xs text-blue-200 mt-1 uppercase tracking-wider">Treatise & Notes</p>
+        </div>
+        <nav class="flex-1 py-4 text-sm">
+            <button onclick="showUnit('intro')" id="nav-intro" class="nav-item active w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50">Introduction & Synthesis</button>
+            <button onclick="showUnit('unit1')" id="nav-unit1" class="nav-item w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50">Unit I: Intro to Law</button>
+            <button onclick="showUnit('unit2')" id="nav-unit2" class="nav-item w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50">Unit II: Legal Systems</button>
+            <button onclick="showUnit('unit3')" id="nav-unit3" class="nav-item w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50">Unit III: Sources of Law</button>
+            <button onclick="showUnit('unit4')" id="nav-unit4" class="nav-item w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50">Unit IV: Legal Reasoning</button>
+            <button onclick="showUnit('unit5')" id="nav-unit5" class="nav-item w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50">Unit V: Research Methodology</button>
+            <button onclick="showUnit('unit6')" id="nav-unit6" class="nav-item w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50">Unit VI: Methods & Techniques</button>
+            <button onclick="showUnit('unit7')" id="nav-unit7" class="nav-item w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50">Unit VII: Landmark Decisions</button>
+        </nav>
+    </aside>
+
+    <div class="md:hidden fixed top-0 left-0 w-full bg-blue-900 text-white z-20 flex justify-between items-center p-4 shadow-md">
+        <h1 class="text-lg font-bold serif">Legal Method</h1>
+        <select id="mobile-nav" onchange="showUnit(this.value)" class="bg-blue-800 border border-blue-700 text-white text-sm rounded p-2 focus:ring-blue-500 focus:border-blue-500">
+            <option value="intro">Intro & Synthesis</option>
+            <option value="unit1">Unit I</option>
+            <option value="unit2">Unit II</option>
+            <option value="unit3">Unit III</option>
+            <option value="unit4">Unit IV</option>
+            <option value="unit5">Unit V</option>
+            <option value="unit6">Unit VI</option>
+            <option value="unit7">Unit VII</option>
+        </select>
+    </div>
+
+    <main class="flex-1 h-full overflow-y-auto bg-slate-50 p-6 md:p-12 pt-20 md:pt-12 scroll-smooth" id="main-content">
+        <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            
+            <article id="intro" class="unit-section active p-8 md:p-12">
+                <header class="mb-10 text-center">
+                    <h1 class="text-4xl md:text-5xl font-bold text-blue-900 mb-4">Legal Method</h1>
+                    <h2 class="text-xl md:text-2xl text-slate-500 serif italic">A Comprehensive Academic Treatise and Lecture Notes for BA LLB</h2>
+                    <div class="w-24 h-1 bg-red-700 mx-auto mt-6 rounded"></div>
+                </header>
+
+                <div class="prose prose-slate max-w-none text-justify leading-relaxed">
+                    <p class="text-lg">Welcome to the interactive digital treatise for Legal Method. This comprehensive resource contains every single word and concept required for mastering the foundational framework of professional legal education. Use the navigation to explore different units seamlessly.</p>
+                </div>
+
+                <div class="mt-12 bg-slate-50 border border-slate-200 rounded-xl p-8">
+                    <h3 class="text-2xl font-bold text-blue-900 border-b border-slate-200 pb-3 mb-6 serif">Key Synthesis and Practical Study Checklist</h3>
+                    <p class="mb-6">To help students prepare effectively for their BA LLB examinations, this checklist synthesizes the core syllabus requirements into a practical study guide:</p>
+                    
+                    <div class="space-y-4 font-mono text-sm bg-white p-6 rounded border border-slate-200 overflow-x-auto shadow-inner">
+                        <div class="text-blue-900 font-bold">├── 1. JURISPRUDENTIAL BASES</div>
+                        <div class="text-slate-600 ml-6">├── Contrast Natural Law vs. Positivism (Law vs. Morality debate)</div>
+                        <div class="text-slate-600 ml-6">└── Compare Savigny's Volksgeist with Pound's Social Engineering</div>
+                        
+                        <div class="text-blue-900 font-bold mt-2">├── 2. COURT SYSTEM MECHANICS</div>
+                        <div class="text-slate-600 ml-6">├── Diagram the unified hierarchy of Indian Courts [24, 25]</div>
+                        <div class="text-slate-600 ml-6">└── Distinguish Substantive vs. Procedural & Civil vs. Criminal</div>
+                        
+                        <div class="text-blue-900 font-bold mt-2">├── 3. STATUTORY INTERPRETATION RULES</div>
+                        <div class="text-slate-600 ml-6">├── Memorize core rules: Literal, Golden, and Mischief rules</div>
+                        <div class="text-slate-600 ml-6">└── Master legal maxims: Ejusdem Generis & Noscitur a Sociis</div>
+                        
+                        <div class="text-blue-900 font-bold mt-2">└── 4. RESEARCH METHODOLOGY PIPELINE</div>
+                        <div class="text-slate-600 ml-8">├── Walk through the 8-step empirical legal research design</div>
+                        <div class="text-slate-600 ml-8">├── Compare Doctrinal (textual) vs. Empirical (field-based) methods</div>
+                        <div class="text-slate-600 ml-8">└── Practice formatting ILI, Bluebook, and OSCOLA citations [30, 37, 41]</div>
+                    </div>
+                    <p class="mt-6 font-semibold text-center text-blue-900">By mastering this roadmap, students will develop the foundational skills of analysis, research, and reasoning required to succeed in their BA LLB studies and their subsequent professional careers.</p>
+                </div>
+
+                <div class="mt-12">
+                    <h3 class="text-center font-bold text-slate-800 mb-6 serif">Syllabus Conceptual Weightage</h3>
+                    <div class="chart-container">
+                        <canvas id="synthesisChart"></canvas>
+                    </div>
+                </div>
+            </article>
+
+            <article id="unit1" class="unit-section p-8 md:p-12">
+                <h2 class="text-3xl font-bold text-blue-900 border-b-2 border-red-700 pb-2 mb-6 serif">Unit I: Introduction to Law and Approaches to Law</h2>
+                
+                <div class="prose prose-slate max-w-none text-justify leading-relaxed">
+                    <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4 serif">The Foundational Context of Legal Method as an Academic Discipline</h3>
+                    <p>The study of Legal Method serves as the essential gateway and intellectual framework for professional legal education. It is designed to orient students away from a simplistic, layperson's view of "rules" toward a systematic, analytical, and highly critical understanding of how the legal order operates. At its core, this discipline does not merely require the memorization of statutory provisions; instead, it trains the legal mind to "think like a lawyer" by introducing the methods of legal reasoning, the structure of legal institutions, the pathways of legal research, and the conceptual tools required to solve complex socio-legal problems. The ultimate objective of this course is to sensitize students to fundamental legal values—such as equality, justice, and rule-bound order—while equipping them with the practical skills of advocacy, research, and rigorous analysis necessary to navigate a modern legal system.</p>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Meaning and Definition of Law</h3>
+                    <p>Defining "law" is one of the most enduring challenges in jurisprudence, as different legal thinkers have conceptualized its nature based on the socio-political realities of their respective eras. To provide a structured understanding, the primary definitions of law can be organized across major historical and analytical perspectives:</p>
+
+                    <div class="overflow-x-auto mt-6 mb-8">
+                        <table class="min-w-full bg-white border border-slate-300 shadow-sm rounded-lg text-sm">
+                            <thead class="bg-blue-900 text-white">
+                                <tr>
+                                    <th class="py-3 px-4 text-left font-semibold">School of Thought / Jurist</th>
+                                    <th class="py-3 px-4 text-left font-semibold">Central Definition of Law</th>
+                                    <th class="py-3 px-4 text-left font-semibold">Primary Source of Authority</th>
+                                    <th class="py-3 px-4 text-left font-semibold">Underlying Purpose or Mechanism</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-bold text-slate-800">Sir William Blackstone</td>
+                                    <td class="py-3 px-4">Signifies a universal rule of action applied indiscriminately to all actions, whether animate or inanimate, rational or irrational.</td>
+                                    <td class="py-3 px-4">Nature, Cosmic Order, or Divine Will.</td>
+                                    <td class="py-3 px-4">Preserving a pre-existing natural and physical order.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 bg-slate-50/50">
+                                    <td class="py-3 px-4 font-bold text-slate-800">John Austin (Command Theory)</td>
+                                    <td class="py-3 px-4">Law is the command of a politically superior sovereign, addressed to politically inferior subjects, and backed by the threat of a physical sanction.</td>
+                                    <td class="py-3 px-4">The Sovereign State (Sovereign Authority).</td>
+                                    <td class="py-3 px-4">Ensuring strict public obedience and maintaining political control.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-bold text-slate-800">John Salmond</td>
+                                    <td class="py-3 px-4">Law is the body of principles recognized and applied by the state in the administration of justice.</td>
+                                    <td class="py-3 px-4">The Judiciary / The Courts of Law.</td>
+                                    <td class="py-3 px-4">Achieving systematic justice and resolving social disputes.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 bg-slate-50/50">
+                                    <td class="py-3 px-4 font-bold text-slate-800">H.L.A. Hart</td>
+                                    <td class="py-3 px-4">Law is a union of primary rules (which govern human conduct) and secondary rules (which govern how primary rules are created, changed, and adjudicated).</td>
+                                    <td class="py-3 px-4">Institutional and Social Acceptance.</td>
+                                    <td class="py-3 px-4">Providing a highly adaptive, self-regulating social structure.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">The Intersection of Law and Ethics</h3>
+                    <p>Ethics represents the internal moral compass of individuals and communities, focusing on subjective notions of right and wrong, personal conscience, and the ideal standards of human character. Law, by contrast, represents the objective, externally enforced standards of conduct established by the state to preserve public order and protect individual rights. While ethical violations typically result in internal guilt or informal social disapproval, legal violations trigger formal, coercive state sanctions. Despite these structural differences, law and ethics intersect continuously; the law frequently codifies ethical standards—such as the prohibition of fraud or the duty of care in torts—while ethical principles serve as a critical moral benchmark to evaluate, critique, and reform existing laws.</p>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">The Intersection of Law with Religion and Morality</h3>
+                    <p>Historically, law was deeply intertwined with religious scriptures and moral commands, with early legal codes (such as the ancient Hindu Dharma Shastras or Islamic Sharia) treating legal obligations as divine duties. In the modern era, legal systems have largely secularized, drawing a formal distinction between religious decrees and state laws.</p>
+                    <p>Morality represents the collective values of a society regarding good and bad behavior. While morality guides the conscience, law regulates external behavior to maintain social order and prevent harm. Value-judgments embedded in social morality constantly shape the legislative agenda, meaning that a society's changing moral standards (such as shifting views on gender equality) will eventually compel the state to enact corresponding legal reforms.</p>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Schools of Law: Natural Law, Positivism, and Realism</h3>
+                    <p>To understand the nature of law, one must examine the distinct theoretical frameworks proposed by the major schools of jurisprudence:</p>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li><strong class="text-blue-800">The Natural Law School:</strong> This school posits that law is derived from a higher, universal, and immutable source—whether divine will, cosmic order, or human reason. Its central maxim, lex iniusta non est lex (an unjust law is no law), asserts that positive laws enacted by human rulers must conform to the principles of morality, justice, and fairness to be legally valid. It emphasizes that human beings possess inherent rights that no sovereign can legitimately strip away.</li>
+                        <li><strong class="text-blue-800">The Positivist School (Analytical Jurisprudence):</strong> Positivism rejects the natural law integration of law and morality, advocating for a strict separation of "what the law is" (lex lata) from "what the law ought to be" (lex ferenda). Positivists assert that law is a purely human creation, validated not by its moral content, but by the formal pedigree of its enactment by a recognized sovereign authority.</li>
+                        <li><strong class="text-blue-800">The Realist School (Legal Realism):</strong> Originating in the twentieth century, Legal Realism shifts the focus of jurisprudence from theoretical rules found in textbooks ("law in books") to the actual behavior of judges in courtrooms ("law in action"). Realists argue that judicial decision-making is not a purely mechanical application of logical rules; rather, it is heavily influenced by the social, economic, political, and even personal biases of judges.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Schools of Law: Sociological and Historical</h3>
+                    <p>Beyond positivism and natural law, sociological and historical perspectives explain how law interacts with human communities over time:</p>
+                    <ul class="space-y-4">
+                        <li><strong class="text-teal-700">The Sociological School:</strong> This approach views law as a vital social institution designed to resolve human conflicts and facilitate social progress. Jurists like Roscoe Pound compared law to "social engineering," arguing that the primary purpose of the law is to balance competing interests within society—specifically, individual interests, public interests, and social interests—with the least amount of friction and waste.</li>
+                        <li><strong class="text-teal-700">The Historical School:</strong> Founded by Friedrich Carl von Savigny, this school asserts that law is not universally applicable, nor can it be created arbitrarily by a legislator. Instead, law is an organic, historical outgrowth of a community's unique culture, language, and common consciousness, conceptualized as the Volksgeist (the spirit of the people). According to this school, the true source of law is custom and historical practice, and formal legislation is only valid when it codifies these pre-existing national traditions.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article id="unit2" class="unit-section p-8 md:p-12">
+                <h2 class="text-3xl font-bold text-blue-900 border-b-2 border-red-700 pb-2 mb-6 serif">Unit II: Legal Systems and the Administration of Justice</h2>
+                
+                <div class="prose prose-slate max-w-none text-justify leading-relaxed">
+                    <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4 serif">Global Legal Traditions</h3>
+                    <p>A legal tradition represents a deeply rooted, historically conditioned set of attitudes regarding the nature of law, the role of law in society, and the proper organization of a legal system. The modern world is primarily characterized by two dominant legal traditions, alongside several religious and customary frameworks:</p>
+
+                    <div class="overflow-x-auto mt-6 mb-8">
+                        <table class="min-w-full bg-white border border-slate-300 shadow-sm rounded-lg text-sm">
+                            <thead class="bg-slate-800 text-white">
+                                <tr>
+                                    <th class="py-3 px-4 text-left font-semibold">Feature</th>
+                                    <th class="py-3 px-4 text-left font-semibold">Common Law Tradition</th>
+                                    <th class="py-3 px-4 text-left font-semibold">Civil Law Tradition</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr>
+                                    <td class="py-3 px-4 font-bold text-slate-800">Historical Origin</td>
+                                    <td class="py-3 px-4">Developed in England following the Norman Conquest of 1066.</td>
+                                    <td class="py-3 px-4">Derived from ancient Roman Law and the Napoleonic Code of 1804.</td>
+                                </tr>
+                                <tr class="bg-slate-50">
+                                    <td class="py-3 px-4 font-bold text-slate-800">Primary Source of Law</td>
+                                    <td class="py-3 px-4">Unwritten law, developed incrementally through judicial decisions (precedents).</td>
+                                    <td class="py-3 px-4">Comprehensive, written codes of law enacted by the legislature.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-4 font-bold text-slate-800">Role of Judicial Precedent</td>
+                                    <td class="py-3 px-4">Highly binding under the strict doctrine of stare decisis.</td>
+                                    <td class="py-3 px-4">Not binding; judges apply the written code directly to each case.</td>
+                                </tr>
+                                <tr class="bg-slate-50">
+                                    <td class="py-3 px-4 font-bold text-slate-800">Structure of Trials</td>
+                                    <td class="py-3 px-4">Adversarial; the parties contest while the judge acts as an impartial referee.</td>
+                                    <td class="py-3 px-4">Inquisitorial; the judge actively directs the investigation and questions witnesses.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-4 font-bold text-slate-800">Core Academic Center</td>
+                                    <td class="py-3 px-4">Centered around the courtrooms and an organized bar.</td>
+                                    <td class="py-3 px-4">Centered around universities and academic legal treatises.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Legal Traditions: Adversarial and Inquisitorial Systems</h3>
+                    <p>The procedural systems used to resolve criminal and civil disputes are divided into two primary models :</p>
+                    <ul class="space-y-4">
+                        <li><strong class="text-blue-800">The Adversarial System:</strong> Utilizing the common law tradition, this system treats a trial as a competitive contest between two equal parties—the prosecution/plaintiff and the defense—conducted before an impartial judge. The parties are responsible for gathering evidence, calling witnesses, and formulating legal arguments, while the judge remains a passive referee, ensuring that procedural rules are followed and delivering a verdict based on the presented materials.</li>
+                        <li><strong class="text-blue-800">The Inquisitorial System:</strong> Associated with civil law jurisdictions, this system structures the trial as an official, state-directed inquiry to ascertain the objective truth. The judge is not a passive observer but an active participant who leads the fact-finding process, directs police investigations, examines witnesses, and evaluates evidence without being constrained by the strict procedural rules found in adversarial systems.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Salient Features of the Indian Legal System</h3>
+                    <p>The modern Indian legal system is a highly comprehensive and sophisticated framework. It is characterized by several distinct features:</p>
+                    <ul>
+                        <li><strong>A Single, Integrated Judiciary:</strong> Unlike federal systems like the United States—which feature separate state and federal court systems—India maintains a single, unified judicial pyramid where the Supreme Court of India sits at the apex, exercising administrative and judicial control over all High Courts and subordinate district courts across the nation.</li>
+                        <li><strong>A Written, Supreme Constitution:</strong> The Constitution of India is the supreme law of the land (Grundnorm), establishing a democratic, socialist, secular, and sovereign republic. It guarantees enforceable fundamental rights, delineates the division of powers between the union and state governments, and empowers the judiciary to conduct judicial review.</li>
+                        <li><strong>A Mixed Legal System:</strong> India possesses a hybrid legal system. While structurally rooted in the English common law tradition and the doctrine of precedent, India relies heavily on codified civil and criminal statutes, and continues to recognize distinct personal laws based on religion and local custom for family matters.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">The Hierarchy of Courts in India</h3>
+                    <p>The Indian judiciary is structured hierarchically to ensure accessibility, accountability, and a systematic process for correcting legal errors through appeals :</p>
+                    
+                    <div class="my-8 py-6 bg-slate-100 rounded-xl flex flex-col items-center">
+                        <div class="css-tree-node">(Apex Constitutional Court)<br>The Supreme Court of India</div>
+                        <div class="css-tree-line"></div>
+                        <div class="css-tree-node bg-blue-700">(State-level Supervision)<br>The High Courts</div>
+                        <div class="css-tree-line"></div>
+                        <div class="css-tree-node bg-slate-600">The Subordinate Judiciary (District and Sessions Courts)</div>
+                        <div class="css-tree-line"></div>
+                        <div class="css-tree-branch">
+                            <div class="css-tree-branch-line"></div>
+                            <div class="css-tree-branch-line"></div>
+                        </div>
+                        <div class="flex justify-between w-full px-4 md:px-16" style="margin-top: -2px;">
+                            <div class="css-tree-node bg-slate-500 text-sm">(Civil Matters)<br>Civil Judges, Munsif Courts</div>
+                            <div class="css-tree-node bg-slate-500 text-sm">(Criminal Matters)<br>Chief Judicial Magistrates</div>
+                        </div>
+                    </div>
+
+                    <p><strong>The Supreme Court of India:</strong> Located in New Delhi, it is the highest constitutional and appellate court in the country. It comprises the Chief Justice of India and up to 33 other judges, all formally appointed by the President of India via a specialized "collegium system". It exercises original, appellate, and advisory jurisdictions, and its decisions form binding precedents for all courts and tribunals across India under Article 141 of the Constitution.</p>
+                    <p><strong>The High Courts:</strong> Operating at the state level, India currently features 25 High Courts, each exercising jurisdiction over one or more states or union territories. Under Article 226, they possess writ jurisdiction to enforce fundamental and legal rights, alongside supervisory and administrative control over the subordinate judiciary within their territorial boundaries.</p>
+                    <p><strong>The Subordinate Judiciary (District and Sessions Courts):</strong> At the district level, the judicial system is divided into civil and criminal branches. When presiding over civil disputes, the highest officer is the District Judge; when trying criminal offenses, the same officer serves as the Sessions Judge. Below them are Civil Judges (Junior and Senior Divisions), Munsif Courts, Judicial Magistrates (First and Second Class), and Chief Judicial Magistrates.</p>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Specialized Legal Bodies, Tribunals, and Regulatory Agencies</h3>
+                    <p>To relieve the burden on traditional courts and ensure that disputes requiring technical expertise are resolved quickly by subject-matter specialists, India has established several specialized tribunals and regulatory bodies :</p>
+                    <ul>
+                        <li><strong>Quasi-Judicial Tribunals:</strong> These are specialized, independent forums established by specific statutes. Key examples include the Central Administrative Tribunal (which resolves disputes involving public servants), the National Green Tribunal (dealing with environmental protection), and the National Company Law Tribunal (handling corporate insolvency and disputes).</li>
+                        <li><strong>National Commissions:</strong> Regulatory and human rights protection bodies, such as the National Human Rights Commission and the Competition Commission of India, play a crucial role in investigating violations and enforcing compliance with public welfare statutes.</li>
+                        <li><strong>Lok Adalats (People’s Courts):</strong> Governed by the Legal Services Authorities Act of 1987, these are voluntary, alternative dispute resolution forums designed to settle pending court cases and pre-litigation disputes through peaceful negotiation and conciliation. A Lok Adalat award is legally binding and carries the status of a final decree of a civil court, with no provision for appeal, thereby offering a swift, cost-free mechanism for resolving legal disputes.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">The Administration of Justice</h3>
+                    <p>The administration of justice represents the state's primary mechanism for maintaining physical order, resolving interpersonal grievances, and protecting individual liberties. It is divided into two distinct functional regimes:</p>
+                    <ul>
+                        <li><strong>The Civil Administration of Justice:</strong> Focuses on resolving private disputes between individuals, corporations, or state organs, where the primary objective is to restore the injured party to their original position through monetary compensation (damages), specific performance, or injunctions.</li>
+                        <li><strong>The Criminal Administration of Justice:</strong> Regulates the state's response to public wrongs that violate the collective peace and security of society. It focuses on prosecuting accused offenders, determining guilt through established procedural safeguards, and enforcing punishment. The underlying philosophical models of criminal justice include retributive justice (punishment as desert), deterrent justice (preventing future crimes through fear of punishment), reformative justice (rehabilitating the offender), and restorative justice (repairing the harm caused to the victim and community).</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Categorization of Laws: Substantive, Procedural, Civil, and Criminal</h3>
+                    <p>Legal systems organize rules into distinct functional categories to ensure clarity and systematic application :</p>
+                    <ul>
+                        <li><strong>Substantive versus Procedural Law:</strong> Substantive law defines, creates, and regulates the actual legal rights, duties, and liabilities of citizens (e.g., the Indian Contract Act or the Indian Penal Code). Procedural law, by contrast, establishes the step-by-step machinery, methods, and practices required to enforce those substantive rights and duties within the court system (e.g., the Civil Procedure Code, Criminal Procedure Code, and Indian Evidence Act).</li>
+                        <li><strong>Civil versus Criminal Law:</strong> Civil law governs private disputes relating to contracts, property, family relations, and torts, where the remedy sought is typically compensatory. Criminal law governs public offences against the state and society—such as murder, theft, or assault—where the primary objective is to punish the offender and maintain public order.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article id="unit3" class="unit-section p-8 md:p-12">
+                <h2 class="text-3xl font-bold text-blue-900 border-b-2 border-red-700 pb-2 mb-6 serif">Unit III: Sources of Law</h2>
+                
+                <div class="prose prose-slate max-w-none text-justify leading-relaxed">
+                    <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4 serif">Legislation as a Source of Law (Statute I and II)</h3>
+                    <p>Legislation represents the most direct, deliberate, and authoritative source of law in a modern state. It refers to the formal enactment of written legal rules by a sovereign legislative body, such as Parliament or state assemblies. This process can be analyzed across two primary structural forms:</p>
+                    <ul>
+                        <li><strong>Primary Legislation:</strong> These are the principal statutes (Acts of Parliament) debated, formulated, and formally passed by the elected legislature. The legislative drafting process requires translation of policy goals into precise, unambiguous legal text, which must then pass through multiple readings, committee reviews, and formal executive assent to become law.</li>
+                        <li><strong>Subordinate/Delegated Legislation:</strong> Due to constraints of time and technical expertise, the legislature frequently enacts a parent statute containing broad policy goals and formally delegates rule-making authority to administrative organs, executive departments, or local authorities. These administrative rules, regulations, and bylaws must remain strictly within the boundaries of the parent act; any delegated regulation that exceeds this authority is declared ultra vires (beyond powers) and void by the judiciary.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Precedent as a Source of Law (Precedent I and II)</h3>
+                    <p>In the common law tradition, judicial precedent is a highly creative and powerful source of law. It is built upon the doctrine of stare decisis, which mandates that lower courts are legally bound to follow the legal principles established by higher courts in similar cases. This source of law operates through several structural mechanisms:</p>
+                    <ul>
+                        <li><strong>Authoritative versus Persuasive Precedents:</strong> Authoritative precedents are legally binding on lower courts within the same judicial hierarchy. For example, a ruling by the Supreme Court of India is an authoritative precedent that all High Courts and subordinate courts must follow. Persuasive precedents, by contrast, are not strictly binding but carry significant intellectual weight. For instance, a judgment delivered by the High Court of Delhi is only persuasive authority for the High Court of Bombay, and foreign common law judgments are persuasive for Indian courts.</li>
+                        <li><strong>Vertical and Horizontal Stare Decisis:</strong> Vertical stare decisis dictates that lower courts must follow the decisions of higher courts within their hierarchy. Horizontal stare decisis refers to the practice of courts following their own previous decisions or the decisions of co-equal benches of the same court, ensuring internal consistency and stability.</li>
+                        <li><strong>The Power of Judicial Lawmaking:</strong> While traditional theory posits that judges only interpret pre-existing laws, the common law tradition recognizes that judges actively make law when they apply existing statutes to novel, unforeseen factual scenarios or fill legislative gaps to prevent a miscarriage of justice.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Custom as a Source of Law</h3>
+                    <p>A custom is an established, non-legislated rule of conduct that has acquired the force of law within a specific community or territory through continuous, long-standing practice. Historically, custom is the oldest source of law, reflecting the decentralized, organic social order of early human societies. For a custom to be recognized as legally binding by a court, it must satisfy several strict judicial tests:</p>
+                    
+                    <div class="font-mono text-sm bg-slate-100 p-6 rounded my-6 border border-slate-300">
+                        [ Customary Practice ] ─── Must satisfy:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Immemorial Antiquity (Long-standing practice) <br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Continuous & Peaceful Observance <br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Obligatory Force (Opinio Juris) <br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Reasonableness & Public Policy <br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── Conformity with Codified Statutes <br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│
+                    </div>
+
+                    <ul>
+                        <li><strong>Immemorial Antiquity:</strong> The practice must have existed for so long that "the memory of man runneth not to the contrary".</li>
+                        <li><strong>Continuous and Peaceful Observance:</strong> The custom must have been practiced continuously and peacefully, without interruption or dispute by the community.</li>
+                        <li><strong>Obligatory Force:</strong> The community must observe the custom not as a voluntary, optional choice, but under a sense of legal obligation (opinio juris).</li>
+                        <li><strong>Reasonableness and Morality:</strong> The custom must be logical and must not conflict with fundamental moral values, public interest, or public policy.</li>
+                        <li><strong>Conformity with Statutory Law:</strong> In the modern state, custom is subordinate to legislation; any custom that directly contradicts a codified act of Parliament is void.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Introduction to International Law</h3>
+                    <p>International law represents the legal framework that regulates the conduct, interactions, rights, and duties of sovereign states, international organizations, and, in certain contexts, individuals on the global stage. The primary sources of international law, as codified under the Statute of the International Court of Justice, include international treaties, international custom (general practice accepted as law), and the general principles of law recognized by civilized nations.</p>
+                    <p>A major debate in legal method is the relationship between international law and domestic (municipal) law. Monist theories argue that international and municipal law form a single, unified legal system, meaning international treaties automatically become enforceable domestic law upon adoption. Dualist theories, by contrast, assert that international and municipal law are entirely separate systems; therefore, an international treaty signed by a state has no legal force within its domestic territory until the domestic legislature formally enacts a matching statutory law.</p>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Introduction to Alternative Dispute Resolution (ADR)</h3>
+                    <p>Alternative Dispute Resolution (ADR) refers to a collection of structured, out-of-court mechanisms designed to resolve civil, commercial, and family disputes in a collaborative, confidential, and cost-effective manner. ADR has emerged as a critical tool to address court congestion, reduce litigation costs, and preserve personal and commercial relationships. The primary forms of ADR include:</p>
+                    <ul>
+                        <li><strong>Arbitration:</strong> A formal, quasi-judicial process where the disputing parties agree to submit their case to an independent, neutral third party called an arbitrator. The arbitrator conducts a private hearing, reviews evidence, and delivers a legally binding decision called an "arbitral award," which is enforceable in the same manner as a court decree.</li>
+                        <li><strong>Mediation:</strong> An informal, voluntary process where a trained, neutral third party (the mediator) facilitates communication and negotiation between the disputing parties. The mediator does not impose a decision; instead, they assist the parties in identifying common ground and voluntarily formulating their own mutually acceptable settlement agreement.</li>
+                        <li><strong>Conciliation:</strong> Similar to mediation, conciliation involves a neutral third party (the conciliator) who actively helps the parties resolve their dispute. However, a conciliator plays a more active role than a mediator by proposing non-binding solutions and drafting the terms of a potential settlement.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article id="unit4" class="unit-section p-8 md:p-12">
+                <h2 class="text-3xl font-bold text-blue-900 border-b-2 border-red-700 pb-2 mb-6 serif">Unit IV: Legal Reasoning and Interpretation of Statutes</h2>
+                
+                <div class="prose prose-slate max-w-none text-justify leading-relaxed">
+                    <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4 serif">The Nature of Legal Reasoning</h3>
+                    <p>Legal reasoning is the structured cognitive and logical process by which lawyers, judges, and legal scholars apply established legal rules to specific facts to reach a logical conclusion. It requires the systematic extraction of legal principles from statutes and precedents, the evaluation of evidence, and the formulation of coherent arguments. The primary objective of legal reasoning is to ensure that judicial decisions are predictable, consistent, and logically grounded, rather than arbitrary or based on personal whims.</p>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Types of Legal Reasoning: Inductive and Deductive Models</h3>
+                    <p>Legal method utilizes two primary logical frameworks to apply and develop the law :</p>
+                    <ul>
+                        <li><strong>Inductive Reasoning (Bottom-Up Logic):</strong> This model is highly characteristic of the common law tradition and case law analysis. It begins with the close examination of specific, decided cases. By identifying factual similarities and common legal justifications across multiple individual decisions, the legal mind infers a generalized legal principle that can be applied to new cases.</li>
+                        <li><strong>Deductive Reasoning (Top-Down Logic):</strong> This model relies on formal syllogistic logic and is highly characteristic of statutory application. It begins with an established, general legal rule (the major premise). The researcher then presents the specific facts of the case at hand (the minor premise). By applying the major premise to the minor premise, the researcher deduces a logical legal conclusion.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Understanding Judicial Precedents</h3>
+                    <p>To apply precedents effectively, one must understand their structural mechanics and how they are handled by subsequent courts. Under the doctrine of stare decisis, lower courts must follow the legal principles of higher court rulings. However, if a judge finds that the facts of the current case are fundamentally different from the precedent, the judge can "distinguish" the current case, declaring the precedent inapplicable and formulating a new rule.</p>
+                    <p>Furthermore, a higher court can formally "overrule" a precedent established by a lower court, or by itself in a previous decision, declaring that the prior rule was incorrect and is no longer valid law.</p>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Ratio Decidendi and Obiter Dictum</h3>
+                    <p>A judicial decision is not binding in its entirety; instead, a researcher must analyze the text of a judgment to separate its binding legal core from passing remarks :</p>
+                    <ul>
+                        <li><strong>Ratio Decidendi:</strong> Translating to the "reason for the decision," this represents the essential legal principle or rule of law upon which the court's judgment is strictly based. It is the only part of a judgment that creates a binding precedent for lower courts. To identify the ratio decidendi, jurists often use tests like Wambaugh’s Test, which suggests reversing the proposed legal principle; if the court's final decision would have been different under the reversed rule, that principle constitutes the ratio decidendi.</li>
+                        <li><strong>Obiter Dictum:</strong> Translating to "by the way," this refers to passing remarks, illustrations, hypothetical discussions, or general observations made by a judge during a judgment that are not essential to resolving the immediate dispute. While obiter dicta are not binding precedents, they carry persuasive authority and can guide future legislative or judicial development.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Case Law Analysis: The IRAC Method</h3>
+                    <p>To analyze and summarize judicial opinions systematically, law students and practitioners use a structured method known as the IRAC framework :</p>
+                    <ul>
+                        <li><strong>I - Issue:</strong> Identify the precise legal question or dispute that the court must resolve. The issue should be framed clearly, integrating the relevant legal rule and the key facts of the case.</li>
+                        <li><strong>R - Rule:</strong> Outline the established legal rules, statutory provisions, or judicial precedents that govern the identified issue.</li>
+                        <li><strong>A - Application:</strong> Conduct a detailed, logical analysis by applying the identified legal rules directly to the specific facts of the case. This requires evaluating the arguments presented by both sides and explaining why a particular rule fits or does not fit the factual circumstances.</li>
+                        <li><strong>C - Conclusion:</strong> State the final decision of the court, resolving the initial legal issue and outlining the specific remedies or liabilities determined by the court.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Rules of Interpretation of Statutes</h3>
+                    <p>Statutory interpretation is the process by which the judiciary seeks to determine the true meaning and legislative intent behind the written text of a statute. Courts utilize three primary rules of interpretation:</p>
+                    <ul>
+                        <li><strong>The Literal Rule:</strong> This is the starting point of statutory interpretation. It dictates that if the words of a statute are plain, clear, and unambiguous, the court must give those words their ordinary, grammatical, and natural meaning, regardless of the consequences. The court's primary duty is to apply the law exactly as written, without attempting to alter its plain meaning.</li>
+                        <li><strong>The Golden Rule:</strong> Used when a strict application of the literal rule would lead to an absurd, unjust, or self-contradictory result. Under this rule, the court can depart from the plain meaning of the words and modify them just enough to avoid the absurdity, while remaining consistent with the overall legislative intent.</li>
+                        <li><strong>The Mischief Rule (Rule in Heydon’s Case):</strong> Used when the statutory text is ambiguous. Under this rule, the court looks beyond the plain words to examine the history of the legislation. It asks four questions: what was the common law before the act was passed; what was the "mischief" or defect that the existing law did not address; what remedy did parliament intend to introduce; and what is the true reason behind that remedy? The court then interprets the statute in a manner that suppresses the mischief and advances the intended remedy.</li>
+                    </ul>
+                    <p><strong>Key Maxims of Interpretation:</strong> Courts also utilize linguistic maxims, such as ejusdem generis (of the same kind), which dictates that when general words follow a list of specific items, the general words must be interpreted to include only things of the same class or nature as those specifically listed. Similarly, the maxim noscitur a sociis (it is known by its associates) establishes that the meaning of an ambiguous word should be gathered from its context and the surrounding words.</p>
+                </div>
+            </article>
+
+            <article id="unit5" class="unit-section p-8 md:p-12">
+                <h2 class="text-3xl font-bold text-blue-900 border-b-2 border-red-700 pb-2 mb-6 serif">Unit V: Legal Research Methodology</h2>
+                
+                <div class="prose prose-slate max-w-none text-justify leading-relaxed">
+                    <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4 serif">Meaning, Characteristics, and Definition of Legal Research</h3>
+                    <p>Research is a systematic, objective, and scholarly inquiry directed toward the discovery, interpretation, and revision of facts, theories, or laws. Legal research is a specialized branch of inquiry focusing on the systematic examination of legal rules, principles, institutions, and the wider social impact of the legal system.</p>
+                    <p>The defining characteristics of legal research include:</p>
+                    
+                    <div class="font-mono text-sm bg-slate-100 p-6 rounded my-6 border border-slate-300">
+                        &nbsp;─── Defined by:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Systematic & Ordered Design [13]<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Analytical Rigor (Evaluating rules & data) [13]<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Objectivity & Transparency <br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── Verifiability (Replicable methodologies) 
+                    </div>
+
+                    <ul>
+                        <li><strong>Systematic and Ordered:</strong> It follows a logical, pre-determined research design rather than unstructured reading.</li>
+                        <li><strong>Analytical:</strong> It evaluates legal rules and empirical data critically, rather than merely compiling or describing them.</li>
+                        <li><strong>Objective:</strong> It strives to eliminate personal bias, relying on verifiable sources and transparent methodologies.</li>
+                        <li><strong>Verifiable:</strong> The methodologies and citations must allow other scholars to trace, verify, and replicate the findings.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Importance and Objectives of Legal Research</h3>
+                    <p>Legal research is essential to ensure that the law remains dynamic, effective, and responsive to societal needs. Its primary objectives are to clarify ambiguities and resolve logical inconsistencies within statutes and judicial precedents ; to trace the historical evolution of legal doctrines to understand their modern application ; to evaluate the real-world impact and effectiveness of specific laws in achieving their stated social goals ; and to provide an empirical and theoretical foundation to guide legislative reforms and public policy decisions.</p>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Ethics in Legal Research and the Prevention of Plagiarism</h3>
+                    <p>Academic and professional integrity are paramount in legal scholarship. Ethical legal research requires researchers to represent facts and data honestly, avoid fabrication, and respect the intellectual property of other scholars. A major ethical violation in legal research is plagiarism, which refers to using another person's ideas, concepts, structured arguments, or direct words without providing clear, explicit credit to the original creator.</p>
+                    <p>Plagiarism can be direct (copying text word-for-word without quotation marks or citation) , mosaic (paraphrasing another's work closely while changing only a few words) , or self-plagiarism (re-submitting one's own previously published work as new research). To prevent plagiarism, researchers must use quotation marks for direct quotes, provide complete and accurate citations for all referenced ideas, and utilize plagiarism-detection software to verify academic integrity.</p>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Types of Legal Research: Doctrinal and Empirical</h3>
+                    <p>Legal research is fundamentally divided into two major methodological paradigms, which often complement each other :</p>
+                    <ul>
+                        <li><strong>Doctrinal (Pure) Legal Research:</strong> This methodology focuses on analyzing legal rules, principles, statutes, and case law. It is a qualitative, library-based approach that examines "what the law is" on a specific issue by analyzing primary legal materials.</li>
+                        <li><strong>Empirical (Non-Doctrinal or Socio-Legal) Research:</strong> This methodology examines how law operates in practice and its impact on individuals and institutions. It is an interdisciplinary approach that uses social science research methods—such as surveys, interviews, and statistical analysis—to collect and analyze field data.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Steps Involved in Conducting Legal Research</h3>
+                    <p>A systematic legal research project must progress through several highly structured, sequential stages to ensure scientific rigor and validity :</p>
+                    
+                    <div class="font-mono text-sm bg-slate-100 p-6 rounded my-6 border border-slate-300">
+                        &nbsp;──►<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+                        &nbsp;◄──<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+                        &nbsp;──►<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+                        &nbsp;◄──────
+                    </div>
+
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li><strong>Formulation of the Problem:</strong> The researcher identifies a specific gap, ambiguity, or conflict in the law, and refines it into a clear, focused research question.</li>
+                        <li><strong>Formulation of the Hypothesis:</strong> The researcher proposes a tentative, testable statement or educated guess that provides a potential answer to the research question, to be verified or disproven through study.</li>
+                        <li><strong>Analysis of Concepts:</strong> The researcher defines and clarifies the key legal terms, concepts, and theoretical frameworks that form the core of the study.</li>
+                        <li><strong>Formulation of the Research Design:</strong> The researcher outlines a detailed blueprint for the study, specifying the target population, sampling methods, data collection tools, and analytical approaches to be used.</li>
+                        <li><strong>Collection of Data/Materials:</strong> The researcher gathers relevant primary and secondary materials (for doctrinal projects) or collects raw field data using empirical tools (for non-doctrinal projects).</li>
+                        <li><strong>Analysis of Data:</strong> The researcher systematically organizes, codes, interprets, and analyzes the gathered legal materials or statistical data to identify key trends, patterns, and relationships.</li>
+                        <li><strong>Drawing Conclusions:</strong> The researcher synthesizes the findings to answer the initial research question, evaluate the hypothesis, and outline potential solutions.</li>
+                        <li><strong>Report Writing:</strong> The final stage requires compiling the entire research process, findings, analysis, and recommendations into a structured, academic research report or paper.</li>
+                    </ol>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">Doctrinal Research Methods and Materials</h3>
+                    <p>Doctrinal legal research relies heavily on secondary data, which must be systematically located and analyzed :</p>
+                    <ul>
+                        <li><strong>Primary versus Secondary Sources:</strong> Primary sources hold binding legal authority and include constitutions, legislative acts, delegated regulations, and reported judicial decisions. Secondary sources hold persuasive authority and include law textbooks, academic journals, law commission reports, and case digests.</li>
+                        <li><strong>Qualitative versus Quantitative Research:</strong> Doctrinal research is predominantly qualitative, focusing on textual analysis, reasoning, and conceptual interpretation. Empirical legal research can use qualitative methods (such as unstructured interviews) or quantitative methods (such as statistical analysis of court delays).</li>
+                        <li><strong>Tools for Finding Legal Materials:</strong> Historically, researchers relied on physical law libraries, navigating card catalogs, statutory indices, and case digests like the All India Reporter. In the digital era, legal research relies heavily on online subscription databases (e.g., Manupatra, SCC Online, Westlaw, and LexisNexis).</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article id="unit6" class="unit-section p-8 md:p-12">
+                <h2 class="text-3xl font-bold text-blue-900 border-b-2 border-red-700 pb-2 mb-6 serif">Unit VI: Methods and Techniques of Legal Studies (Socio-Legal Studies)</h2>
+                
+                <div class="prose prose-slate max-w-none text-justify leading-relaxed">
+                    <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4 serif">The Observation Method</h3>
+                    <p>The observation method involves systematically watching, listening to, and recording human behavior, institutional interactions, or physical processes as they occur in their natural setting. In socio-legal research, this method is used to study courtroom dynamics, the behavior of law enforcement officers, or the conditions of administrative offices.</p>
+                    <ul>
+                        <li><strong>Participant versus Non-Participant Observation:</strong> In participant observation, the researcher actively joins the community or environment being studied, experiencing their daily life firsthand to gain deep, qualitative insights. In non-participant observation, the researcher remains an objective, non-intrusive onlooker, recording behaviors without directly interacting with the subjects.</li>
+                        <li><strong>Advantages of Observation:</strong> It allows researchers to collect direct, firsthand data on actual behavior as it occurs, rather than relying on self-reported accounts. It is also highly effective for studying subjects who may be unable or unwilling to articulate their experiences in interviews.</li>
+                        <li><strong>Disadvantages and Limitations:</strong> The method can be highly time-consuming, expensive, and subject to observer bias, where the researcher's personal values influence how they interpret behaviors. Additionally, it carries a risk of the "Hawthorne Effect," where subjects alter their natural behavior because they are aware of being observed.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">The Interview Method</h3>
+                    <p>The interview method involves direct, verbal communication between the researcher and the respondent to collect detailed, qualitative data.</p>
+                    <p><strong>Types of Interviews:</strong></p>
+                    <ul>
+                        <li><strong>Structured Interviews:</strong> Use a rigid, pre-determined set of standardized questions asked in a fixed order, ensuring consistency and allowing easy quantitative comparison of answers.</li>
+                        <li><strong>Unstructured Interviews:</strong> Highly flexible, conversational, and open-ended, allowing respondents to share their experiences in detail and enabling researchers to follow up on unexpected points.</li>
+                        <li><strong>Semi-Structured Interviews:</strong> Combine a pre-determined list of core questions with the flexibility to ask open-ended follow-up questions based on the respondent's answers.</li>
+                    </ul>
+                    <p><strong>Steps in Conducting an Interview:</strong> The process requires defining the interview goals, developing an interview guide (questionnaire), selecting respondents, securing informed consent, creating a comfortable environment, asking questions neutrally, and recording and transcribing the answers for analysis.</p>
+                    <p><strong>Advantages of the Interview Method:</strong> It allows researchers to explore subjective meanings, personal feelings, and complex attitudes in depth. It also features a high response rate and allows the interviewer to clarify ambiguous questions.</p>
+                    <p><strong>Disadvantages and Limitations:</strong> The method is highly time-consuming, can accommodate only a relatively small sample size, and is vulnerable to interviewer bias, where the researcher's tone or reaction unconsciously influences the respondent's answers.</p>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">The Mailed Questionnaire Method</h3>
+                    <p>A questionnaire is a structured, written list of questions sent directly to respondents—historically via postal mail and currently via online platforms—to gather standardized data.</p>
+                    <ul>
+                        <li><strong>Advantages of Mailed Questionnaires:</strong> It is a highly cost-effective method that allows researchers to collect data from a large, geographically dispersed population simultaneously. It also ensures respondent anonymity, which can encourage more honest answers on sensitive legal issues.</li>
+                        <li><strong>Disadvantages and Limitations:</strong> The method typically suffers from a very low response rate. There is no opportunity for the researcher to clarify ambiguous questions, and the sample is limited to literate individuals with reliable internet or postal access.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">The Survey Method</h3>
+                    <p>The survey method is a broad research design that collects data from a representative sample of a target population to identify trends, patterns, and generalizations across that population.</p>
+                    <ul>
+                        <li><strong>Types of Surveys:</strong> Surveys are categorized into descriptive surveys (which seek to document existing conditions or public opinions) and analytical surveys (which test specific hypotheses and examine relationships between variables). They can be conducted longitudinally (collecting data from the same group over a long period) or cross-sectionally (collecting data from a broad group at a single point in time).</li>
+                        <li><strong>Merits and Advantages:</strong> Surveys allow researchers to gather standardized, easily quantifiable data from a large population, enabling statistical analysis and generalization of findings with high reliability.</li>
+                        <li><strong>Limitations and Disadvantages:</strong> Surveys can be expensive and complex to design. They are also vulnerable to response bias, where respondents provide socially desirable answers rather than reflecting their true opinions or behaviors.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 serif">The Case Study Method</h3>
+                    <p>The case study method involves an intensive, in-depth, and comprehensive investigation of a single social unit—such as an individual, a community, a specific court, a trial, or a single institution—to understand its complex dynamics within its real-world context.</p>
+                    <ul>
+                        <li><strong>Characteristics of Case Studies:</strong> The method is qualitative, holistic, and relies on multiple sources of evidence, including interviews, observations, physical artifacts, and historical documents. It seeks to capture the unique, multi-layered details of a case rather than making broad generalizations.</li>
+                        <li><strong>Importance and Advantages:</strong> It provides exceptionally rich, detailed qualitative data, allowing researchers to explore why and how legal processes succeed or fail in specific contexts. It is also highly effective for studying rare or highly complex legal situations.</li>
+                        <li><strong>Limitations:</strong> The primary limitation is that the findings are unique to the studied case, making it difficult to generalize the results across broader populations. The method is also highly time-consuming and can suffer from subjective researcher bias in selecting and interpreting evidence.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article id="unit7" class="unit-section p-8 md:p-12">
+                <h2 class="text-3xl font-bold text-blue-900 border-b-2 border-red-700 pb-2 mb-6 serif">Unit VII: Landmark Judicial Decisions and Application of Legal Method</h2>
+                
+                <div class="prose prose-slate max-w-none text-justify leading-relaxed">
+                    <p class="mb-8 text-lg">To master legal methods, students must analyze how courts apply these conceptual tools—such as constitutional interpretation, judicial lawmaking, and the integration of international law—to resolve real-world disputes. The four landmark decisions from the syllabus illustrate these processes:</p>
+
+                    <div class="space-y-6">
+                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                            <h3 class="text-xl font-bold text-red-800 mb-2">Air India v. Nargesh Mirza <span class="text-sm font-normal text-slate-500">(AIR 1981 SC 1829)</span></h3>
+                            <p><strong>Key Legal Issue:</strong> Whether Air India's employment regulations—which mandated the termination of female flight attendants (Air Hostesses) upon their first pregnancy, or upon marriage if it occurred within four years of service—violated the guarantees of equality and non-discrimination under Articles 14, 15, and 16 of the Constitution.</p>
+                            <p><strong>Application of Legal Method:</strong> The Supreme Court utilized constitutional interpretation and reviewed administrative rules against the benchmark of fundamental rights. The court analyzed the doctrine of "reasonable classification" under Article 14, which permits the state to classify persons differently if there is an intelligible differentia that bears a rational nexus to the objective of the law.</p>
+                            <p>The court held that while a separate classification for air hostesses based on their unique duties was permissible, the specific termination clauses were highly arbitrary, discriminatory, and offensive to human dignity. Striking down the pregnancy clause as a direct violation of Article 14, the court demonstrated how the judiciary reviews delegated legislation to enforce substantive gender justice.</p>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                            <h3 class="text-xl font-bold text-red-800 mb-2">D.K. Basu v. State of West Bengal <span class="text-sm font-normal text-slate-500">(1997 1 SCC 417)</span></h3>
+                            <p><strong>Key Legal Issue:</strong> Whether the persistent occurrence of torture and deaths in police custody violated the fundamental right to life and personal liberty guaranteed under Article 21, and what procedural remedies the court could introduce to prevent such violations in the absence of specific legislative codes.</p>
+                            <p><strong>Application of Legal Method:</strong> The Supreme Court took an active, inquisitorial stance to address a critical legislative gap, demonstrating proactive judicial lawmaking. Recognizing that traditional remedies under tort and criminal law were insufficient to curb custodial violence, the court formulated a mandatory set of eleven guidelines to be followed during every arrest and detention.</p>
+                            <p>These guidelines—which included the requirement for arresting officers to wear clear identification, preparation of a formal arrest memo witnessed by a family member, and mandatory medical examinations of the detainee—were declared binding under Article 141 of the Constitution. This case illustrates how common law courts use gap-filling techniques to protect fundamental human rights when the legislature fails to act.</p>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                            <h3 class="text-xl font-bold text-red-800 mb-2">Geeta Hariharan v. Reserve Bank of India <span class="text-sm font-normal text-slate-500">(AIR 1999 SC 1149)</span></h3>
+                            <p><strong>Key Legal Issue:</strong> Whether Section 6(a) of the Hindu Minority and Guardianship Act, 1956—which declared the father as the natural guardian of a Hindu minor, and "after" him, the mother—violated the constitutional guarantee of gender equality under Articles 14 and 15 of the Constitution.</p>
+                            <p><strong>Application of Legal Method:</strong> The Supreme Court utilized the rule of "harmonious construction" to resolve a conflict between a literal statutory text and constitutional mandates of gender equality. A strict, literal interpretation of the word "after" would have relegated the mother to a secondary position, making her eligible to act as guardian only upon the father's death.</p>
+                            <p>To prevent this discriminatory result and preserve the statute, the court interpreted "after" to mean "in the absence of" the father. This absence was interpreted broadly to include the father's temporary absence, illness, indifference, or situations where the parents live apart. This case shows how courts use purposive interpretation to align statutory provisions with constitutional values.</p>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                            <h3 class="text-xl font-bold text-red-800 mb-2">Gramophone Company of India v. Birendra Bahadur Pandey <span class="text-sm font-normal text-slate-500">(AIR 1984 SC 667)</span></h3>
+                            <p><strong>Key Legal Issue:</strong> Whether the transit of pirated cassette tapes from a foreign country through Indian ports to another nation constituted an "import" under the Indian Copyright Act, and how domestic courts should interpret municipal law when it intersects with international treaty obligations.</p>
+                            <p><strong>Application of Legal Method:</strong> The Supreme Court analyzed the relationship between international law and municipal law. Applying a qualified monist approach, the court held that the rules of customary international law and international treaties are part of the domestic law of the land, provided they do not directly conflict with a clear act of Parliament.</p>
+                            <p>The court established that in case of an irreconcilable conflict, domestic statutory law will prevail. However, the court must always attempt to interpret ambiguous statutory provisions in a manner that harmonizes with international law obligations. Under this approach, the court interpreted the term "import" to include transit, thereby aligning domestic copyright protections with international anti-piracy conventions.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+        
+        <footer class="mt-12 text-center text-slate-400 text-sm pb-8">
+            <p>Comprehensive Academic Treatise compiled from the provided syllabus.</p>
+        </footer>
+    </main>
+
+<script>
+    // Tab Switching Logic
+    function showUnit(unitId) {
+        // Hide all sections
+        const sections = document.querySelectorAll('.unit-section');
+        sections.forEach(sec => sec.classList.remove('active'));
+        
+        // Remove active class from all nav items
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(btn => btn.classList.remove('active'));
+        
+        // Show selected section
+        const targetSection = document.getElementById(unitId);
+        if(targetSection) {
+            targetSection.classList.add('active');
+        }
+        
+        // Highlight selected nav item (desktop)
+        const targetNav = document.getElementById('nav-' + unitId);
+        if(targetNav) {
+            targetNav.classList.add('active');
+        }
+        
+        // Sync mobile dropdown if changed via desktop nav (though mostly mutually exclusive)
+        const mobileNav = document.getElementById('mobile-nav');
+        if(mobileNav) {
+            mobileNav.value = unitId;
+        }
+
+        // Scroll to top of main content area
+        document.getElementById('main-content').scrollTop = 0;
+
+        // Resize chart if the intro tab is shown to prevent sizing bugs
+        if(unitId === 'intro' && window.mySynthesisChart) {
+            window.mySynthesisChart.resize();
+        }
+    }
+
+    // Chart.js Configuration & Implementation
+    // Requirement: Tooltip configuration and label wrapping
+    function wrapLabel(label) {
+        if (label.length <= 16) return label;
+        const words = label.split(' ');
+        const lines = [];
+        let currentLine = '';
+        words.forEach(word => {
+            if ((currentLine + word).length > 16) {
+                if (currentLine.trim().length > 0) {
+                    lines.push(currentLine.trim());
+                }
+                currentLine = word + ' ';
+            } else {
+                currentLine += word + ' ';
+            }
+        });
+        if (currentLine.trim().length > 0) {
+            lines.push(currentLine.trim());
+        }
+        return lines;
+    }
+
+    const tooltipConfig = {
+        callbacks: {
+            title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                const label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                }
+                return label;
+            }
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('synthesisChart').getContext('2d');
+        
+        const rawLabels = [
+            'Jurisprudential Theory', 
+            'System Mechanics', 
+            'Interpretation Rules', 
+            'Research Methodology', 
+            'Case Analysis'
+        ];
+        
+        const processedLabels = rawLabels.map(wrapLabel);
+
+        window.mySynthesisChart = new Chart(ctx, {
+            type: 'polarArea',
+            data: {
+                labels: processedLabels,
+                datasets: [{
+                    label: 'Syllabus Focus Density',
+                    data: [80, 90, 85, 95, 100],
+                    backgroundColor: [
+                        'rgba(30, 58, 138, 0.7)', // blue-900
+                        'rgba(185, 28, 28, 0.7)', // red-700
+                        'rgba(245, 158, 11, 0.7)', // amber-500
+                        'rgba(15, 118, 110, 0.7)', // teal-700
+                        'rgba(71, 85, 105, 0.7)'  // slate-600
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                    },
+                    tooltip: tooltipConfig
+                },
+                scales: {
+                    r: {
+                        ticks: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
